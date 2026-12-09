@@ -1,5 +1,5 @@
 // Service worker : l'app marche hors ligne ; les annonces passent par le réseau d'abord.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = `lbc-swipe-${VERSION}`;
 const COQUE = ['./', 'index.html', 'css/app.css', 'manifest.webmanifest',
   'js/app.js', 'js/carte.js', 'js/chargement.js', 'js/crypto.js', 'js/ecran-phrase.js', 'js/format.js',
@@ -18,12 +18,9 @@ self.addEventListener('fetch', (ev) => {
   const req = ev.request;
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== self.location.origin) return;   // images Leboncoin : jamais en cache
-  if (url.pathname.endsWith('/annonces.enc.json')) {
-    ev.respondWith(fetch(req).then((rep) => {
-      if (rep.ok) { const copie = rep.clone(); caches.open(CACHE).then((c) => c.put(req, copie)); }
-      return rep;
-    }).catch(() => caches.match(req).then((m) => m ?? Response.error())));
-    return;
-  }
-  ev.respondWith(caches.match(req, { ignoreSearch: true }).then((m) => m ?? fetch(req)));
+  // Réseau d'abord (annonces comme coque) : une mise à jour de l'app arrive dès la première ouverture ; hors ligne, la copie sert.
+  ev.respondWith(fetch(req).then((rep) => {
+    if (rep.ok) { const copie = rep.clone(); caches.open(CACHE).then((c) => c.put(req, copie)); }
+    return rep;
+  }).catch(() => caches.match(req, { ignoreSearch: true }).then((m) => m ?? Response.error())));
 });

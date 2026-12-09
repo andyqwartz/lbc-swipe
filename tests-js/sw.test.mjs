@@ -38,3 +38,13 @@ test('activation : supprime les anciens caches', async () => {
   await ecouteurs.activate({ waitUntil: (p) => p });
   assert.deepEqual([...magasins.keys()].filter((n) => n.startsWith('lbc-swipe-')), []);
 });
+
+test('coque : réseau d\'abord pour recevoir les mises à jour, cache hors ligne', async () => {
+  let en_ligne = true; const { demander, ecouteurs } = charger({ reseau: () => en_ligne });
+  await ecouteurs.install({ waitUntil: (p) => p });
+  const rep = await demander('https://x.test/css/app.css');
+  assert.equal(rep.ok, true, 'servi par le réseau, pas par la copie d\'installation');
+  await new Promise((r) => setTimeout(r, 10));
+  en_ligne = false;
+  assert.equal((await demander('https://x.test/css/app.css')).ok, true, 'servi depuis la copie hors ligne');
+});
