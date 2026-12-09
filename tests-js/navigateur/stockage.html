@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8"><title>Essai du stockage</title>
+<pre id="resultat">en cours…</pre>
+<script type="module">
+const sortie = document.getElementById('resultat');
+try {
+  const { etatVide, trier } = await import('../../site/js/pile.js');
+  const { lireEtat, ecrireEtat, lirePhrase, ecrirePhrase, oublierPhrase } = await import('../../site/js/stockage.js');
+  const ann = { id: '1', titre: 'Chaise', texte: 'x', photos: [], ville: 'Toulouse', date: '2026-12-09 10:00:00', lien: 'https://x/1', vu: '2026-12-09' };
+  const verif = [];
+  const ok = (nom, cond) => verif.push(`${cond ? 'OK ' : 'ÉCHEC '} ${nom}`);
+
+  await ecrireEtat(etatVide());
+  ok('état vide relu', JSON.stringify(await lireEtat()) === JSON.stringify(etatVide()));
+  const e = trier(etatVide(), ann, 'g', 123);
+  await ecrireEtat(e);
+  ok('état avec une gardée relu à l\'identique', JSON.stringify(await lireEtat()) === JSON.stringify(e));
+
+  oublierPhrase();
+  ok('phrase absente = null', lirePhrase() === null);
+  ecrirePhrase('phrase de test');
+  ok('phrase relue', lirePhrase() === 'phrase de test');
+  oublierPhrase();
+  ok('phrase oubliée', lirePhrase() === null);
+
+  await ecrireEtat(etatVide()); // nettoyage
+  sortie.textContent = verif.join('\n') + '\n' + (verif.every(l => l.startsWith('OK')) ? 'TOUT OK' : 'ÉCHEC');
+} catch (err) { sortie.textContent = 'ERREUR : ' + err.message; }
+</script>
