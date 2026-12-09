@@ -14,3 +14,10 @@ Rien de tout cela n'est fait : chaque point demande l'accord de l'utilisateur.
 - Journal : `logs/collecte.log` (une ligne par passage, `code=0` ou `code=1`, aucun texte d'annonce).
 - `code=1` : blocage, captcha non résolu, ou page vide. Le fichier publié n'est pas touché. Ouvrir la fenêtre Chrome du scraper (profil `~/.lbc-scraper`) et résoudre le captcha à la main, puis relancer.
 - Plusieurs jours de suite en échec : plan de repli (alertes e-mail), voir la conception.
+
+## Installer l'application sur le téléphone
+- **iPhone (Safari)** : ouvrir l'adresse de l'app, toucher Partager, puis « Sur l'écran d'accueil ».
+- **Android (Chrome)** : ouvrir l'adresse de l'app, menu ⋮, puis « Installer l'application ».
+- **Ordinateur** : ouvrir l'adresse dans le navigateur ; flèches ← → pour écarter ou garder.
+- À la première ouverture, saisir la phrase secrète ; elle reste sur l'appareil.
+- Hors ligne, les annonces gardées restent lisibles ; les photos viennent de Leboncoin et ne s'affichent qu'en ligne.

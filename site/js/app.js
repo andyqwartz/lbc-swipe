@@ -7,10 +7,7 @@ import { montrerPile, arreterPile } from './pile-ui.js';
 import { montrerGardees } from './gardees-ui.js';
 
 const racine = document.getElementById('app');
-// `?demo` ou `?demo=nom` : lit un fichier d'essai fictif du dépôt (la phrase se saisit normalement).
-const demo = new URLSearchParams(location.search).get('demo');
-const URL_ANNONCES = demo === null ? 'annonces.enc.json'
-  : `../tests-js/fixtures/annonces${/^[a-z]+$/.test(demo) ? '-' + demo : ''}.enc.json`;
+const URL_ANNONCES = 'annonces.enc.json';
 const PAUSE_ACTUALISATION_MS = 30_000;
 
 let annonces = [], etat = null, onglet = 'tri', zones = null, erreur = null, derniereActualisation = 0;
