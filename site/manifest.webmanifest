@@ -1,0 +1,14 @@
+{
+  "name": "LBC-SWIPE",
+  "short_name": "LBC-SWIPE",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#4C1D95",
+  "background_color": "#F5F0EB",
+  "icons": [
+    { "src": "icons/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icone-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
