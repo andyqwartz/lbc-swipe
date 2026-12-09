@@ -22,3 +22,6 @@ Source retenue : `leboncoin-cdp` (plan B). Le plan 1 est adapté en conséquence
 Restent à vérifier : l'affichage des photos depuis une autre page (hotlink) ; le comportement quand un captcha apparaît pendant un passage automatique (personne devant l'écran).
 
 Les fichiers de test (`~/.local/share/lbc-swipe/out/` et `out-dons/`) contiennent de vrais textes d'annonces : à supprimer à la main.
+
+## Mise à jour — trois pages
+Essai : une recherche par page (`&page=2`, `&page=3`) renvoie 35 annonces chacune, toutes avec photos, 105 ids distincts. `--max-pages 3` en une fois ne garde les photos que pour la page 1 : à éviter.

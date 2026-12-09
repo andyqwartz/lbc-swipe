@@ -44,9 +44,30 @@ def test_code_detail_non_nul_donne_incomplet(tmp_path):
 
 def test_aucune_nouvelle(tmp_path):
     f = Faux([1])
-    assert collecter(f, {"1"}, "2026-12-10", tmp_path) == ([], {"1"}, True)
+    assert collecter(f, {"1"}, "2026-12-10", tmp_path, pages=1) == ([], {"1"}, True)
     assert len(f.appels) == 1
 
 
 def test_page_vide_est_incomplete(tmp_path):
     assert collecter(Faux([]), set(), "2026-12-10", tmp_path) == ([], set(), False)
+
+
+def test_lit_plusieurs_pages_et_detaille_toutes_les_nouvelles(tmp_path):
+    f = Faux([], par_page={1: [1, 2], 2: [3], 3: [4]})
+    nouvelles, vus, complet = collecter(f, {"1"}, "2026-12-10", tmp_path, pages=3)
+    assert vus == {"1", "2", "3", "4"} and complet is True
+    assert sorted(a["id"] for a in nouvelles) == ["2", "3", "4"]
+    assert nouvelles[1]["photos"] == ["https://img/3.jpg"]
+
+
+def test_une_page_suivante_en_echec_garde_les_pages_lues(tmp_path):
+    f = Faux([], par_page={1: [1, 2]}, code_page2=1)
+    nouvelles, vus, complet = collecter(f, set(), "2026-12-10", tmp_path, pages=3)
+    assert vus == {"1", "2"} and complet is True and len(nouvelles) == 2
+
+
+def test_une_page_suivante_vide_arrete_la_lecture(tmp_path):
+    f = Faux([], par_page={1: [1], 2: []})
+    _, vus, complet = collecter(f, set(), "2026-12-10", tmp_path, pages=3)
+    assert vus == {"1"} and complet is True
+    assert len([a for a in f.appels if "--details-only" not in a]) == 2

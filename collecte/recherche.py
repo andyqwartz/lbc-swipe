@@ -3,24 +3,35 @@ import json
 from pathlib import Path
 from typing import Callable
 
-from .config import PAUSE_MS, URL_RECHERCHE
+from .config import PAGES, PAUSE_MS, URL_RECHERCHE
 from .modele import normaliser
 
 Lancer = Callable[[list[str]], int]
 ECHEC = ([], set(), False)
 
 
-def collecter(lancer: Lancer, connus: set[str], aujourdhui: str, travail: Path):
+def _lire_pages(lancer: Lancer, travail: Path, pages: int):
+    """Une recherche par page (les photos ne sont dans le JSON brut que pour la page lue). Page 1 en échec = None."""
+    annonces: list = []
+    for numero in range(1, pages + 1):
+        sous = travail / f"page-{numero}"
+        sous.mkdir(parents=True, exist_ok=True)
+        url = URL_RECHERCHE if numero == 1 else f"{URL_RECHERCHE}&page={numero}"
+        lu = lancer(["scrape", "--query", url, "--max-pages", "1", "--search-only", "--save-raw",
+                     "--output-dir", str(sous)]) == 0
+        bruts = sorted(sous.glob("raw_*.json")) if lu else []
+        page = (json.loads(bruts[-1].read_text()).get("ads") or []) if bruts else []
+        if not page:   # page 1 vide = panne ; page suivante vide ou en échec = on garde ce qu'on a
+            return annonces or None
+        annonces += [a for a in page if str(a["list_id"]) not in {str(x["list_id"]) for x in annonces}]
+    return annonces
+
+
+def collecter(lancer: Lancer, connus: set[str], aujourdhui: str, travail: Path, pages: int = PAGES):
     travail.mkdir(parents=True, exist_ok=True)
     dossier = str(travail)
 
-    if lancer(["scrape", "--query", URL_RECHERCHE, "--max-pages", "1", "--search-only",
-               "--save-raw", "--output-dir", dossier]) != 0:
-        return ECHEC
-    bruts = sorted(travail.glob("raw_*.json"))
-    if not bruts:
-        return ECHEC
-    annonces = json.loads(bruts[-1].read_text()).get("ads") or []
+    annonces = _lire_pages(lancer, travail, pages)
     if not annonces:  # une page vide est une panne, pas la fin des dons
         return ECHEC
 
