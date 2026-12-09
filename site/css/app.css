@@ -64,3 +64,16 @@ button,input{font-family:inherit}
 .actions{display:flex;gap:10px;padding:14px}
 .actions .btn{flex:1}
 .actions .btn.defaire{flex:0 0 auto;background:none;color:var(--violet);padding:14px 10px;text-decoration:underline;text-underline-offset:3px}
+
+/* gardées */
+.liste{flex:1;overflow:auto;list-style:none;padding:4px 14px}
+.ligne{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--voile)}
+.mini{width:76px;height:76px;border-radius:14px;overflow:hidden;flex:none;background:var(--lavande)}
+.mini img{width:100%;height:100%;object-fit:cover;display:block}
+.ligne .texte{flex:1;min-width:0}
+.titre-liste{font:400 18px/1.2 var(--titre);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.actions-ligne{display:flex;gap:6px;align-items:center;margin-top:2px}
+.actions-ligne .lien,.retirer{min-height:44px;display:inline-flex;align-items:center;padding:0 8px 0 0;font:600 14px var(--texte)}
+.retirer{background:none;border:0;color:var(--mauve);cursor:pointer;text-decoration:underline;text-underline-offset:3px;margin-left:auto;padding-right:0}
+.annonce{min-height:0;text-align:center;font-size:14px;font-weight:600;color:#fff;background:var(--violet)}
+.annonce:not(:empty){padding:8px}
