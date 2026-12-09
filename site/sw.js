@@ -1,5 +1,5 @@
 // Service worker : l'app marche hors ligne ; les annonces passent par le réseau d'abord.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `lbc-swipe-${VERSION}`;
 const COQUE = ['./', 'index.html', 'css/app.css', 'manifest.webmanifest',
   'js/app.js', 'js/carte.js', 'js/chargement.js', 'js/crypto.js', 'js/ecran-phrase.js', 'js/format.js',
