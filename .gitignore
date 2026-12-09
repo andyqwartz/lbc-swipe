@@ -1,0 +1,20 @@
+# Notes locales de Claude
+memory-bank/
+.memory-bank/
+.superpowers/
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/projects/
+.claude/memory/
+
+# Données scrappées, journaux, captures, comptes
+*.log
+/data/
+/logs/
+/captures/
+/accounts/
+/android/spike/
+.venv/
+.DS_Store
+local.properties
+/spike/
